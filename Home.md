@@ -5,7 +5,7 @@ The following libraries are included within the repository, their sources listed
 
 1.[DaVinci PSP Software Development Kit (SDK) 03.20][1] this kit was initially downloaded via registration with TI at the URL listed above. 
 
-2.Code Sourcery Lite for ARM version 2009q1-203 is required for cross compilation of all components. There doesn't seem to be a link to the source on the Mentor Graphics site. This collection is sourced via another [developer][2].
+2.Code Sourcery Lite for ARM version 2009q1-203 is required for cross compilation of all components. There doesn't seem to be a link to the source on the Mentor Graphics ( the developers ) site. This collection is sourced via another [developer][2].
 
 3.Several linux command line tools are also required, notably: 
 
