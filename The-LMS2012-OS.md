@@ -1,4 +1,4 @@
-# LMS2012 Program
+# LMS2012 OS Program
 The sources for the compilation of the LMS2012 program are grabbed from ```~/projects/lms2012/lms2012/Linux_AM1808```
 This directory contains all files that the EV3 'OS' utilizes during normal operation. 
 
