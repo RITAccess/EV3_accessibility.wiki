@@ -1,13 +1,19 @@
 
 #### General
 [Home][1]
+
 [Getting Started][2]
+
 [GIT LFS][3]
 #### OS Components
 [LMS2012][4]
+
 [Modules][5]
+
 [Programs][6]
+
 [Kernel][7]
+
 [U-boot][8]
 
 [1]:https://github.com/RITAccess/EV3_accessibility/wiki
