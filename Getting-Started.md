@@ -48,7 +48,12 @@ Execute "make TARGET" where TARGET is:
 Add the ARCH=X86 argument to run for X86 platform (some targets
 are then meaningless).
 ```
-Start with making the documentation then move upwards finally building the lms2012 application.
+Initially start with making the documentation then move upwards finally building the lms2012 application.
+* When modifying booting instructions be sure to rebuild u-boot by typing ```make u-boot```.
+* When modifying kernel modules, update by using ```make kernel```, if needed ```make kernel.clean```.
+* When modifying the bytecode programs, use ```make programs```, if needed ```make programs.clean```.
+* When modifying OS modules, be sure to ```make modules```, if needed ```make modules.clean``` .
+* To finally build the overall LMS2012 program, use ```make lms2012```. 
 ##### Tips:
 * Run ```make doc.view``` to build the docs and open them in a web browser. It has lots of useful information about the EV3 - you will definitely want to have a look!
 * You can run ```make TARGET.clean``` to clean an individual target.
