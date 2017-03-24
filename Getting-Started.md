@@ -48,12 +48,28 @@ Execute "make TARGET" where TARGET is:
 Add the ARCH=X86 argument to run for X86 platform (some targets
 are then meaningless).
 ```
-Initially start with making the documentation then move upwards finally building the lms2012 application.
+## Modifications and Initial Make Sequence
+Intitially these steps should be made.
+1. ```make u-boot```
+2. ```make kernel```
+3. ```make programs```
+4. ```make modules```
+5. ```make lms2012```
+6. Upload to SDCARD
+⋅⋅1. First time usage use:
+⋅⋅⋅⋅1.```./format_sdcard.sh```
+⋅⋅⋅⋅2. Then ```./update_sdcard.sh```
+⋅⋅2. All other instances:
+⋅⋅⋅⋅1. Run ```./update_sdcard.sh```
+
+ 
+### Modification Tips:
 * When modifying booting instructions be sure to rebuild u-boot by typing ```make u-boot```.
 * When modifying kernel modules, update by using ```make kernel```, if needed ```make kernel.clean```.
 * When modifying the bytecode programs, use ```make programs```, if needed ```make programs.clean```.
 * When modifying OS modules, be sure to ```make modules```, if needed ```make modules.clean``` .
 * To finally build the overall LMS2012 program, use ```make lms2012```. 
+
 ##### Tips:
 * Run ```make doc.view``` to build the docs and open them in a web browser. It has lots of useful information about the EV3 - you will definitely want to have a look!
 * You can run ```make TARGET.clean``` to clean an individual target.
