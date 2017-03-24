@@ -1,4 +1,4 @@
-# Program
+# OS Program
 Programs are sourced from the ```~/projects/lms2012/lmssrc``` directory. These files consist of programs directly invoked by the OS, ie if you see it in the UI, odds are they come from this directory.
 
 This directory consists of multiple sub directories that contain the raw files that are compiled, assembled into bytecode, or converted into image stream files.
