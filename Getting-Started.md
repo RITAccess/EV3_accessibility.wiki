@@ -1,12 +1,14 @@
 # Getting Started
-1.Code Sourcery Lite for ARM version 2009q1-203 is required for cross compilation of all components.The Lego Sources have the location for this hard coded, so don't install it anywhere else. The archive can be found[here][2]. 
+Special thanks to Mindboards for hosting the official EV3 sources from Lego ( openly modified and updated ).
+More information can be found [here][1]
+1. Code Sourcery Lite for ARM version 2009q1-203 is required for cross compilation of all components.The Lego Sources have the location for this hard coded, so don't install it anywhere else. The archive can be found[here][2]. 
 ```
 wget https://sourcery.mentor.com/GNUToolchain/package4571/public/arm-none-linux-gnueabi/arm-2009q1-203-arm-none-linux-gnueabi-i686-pc-linux-gnu.tar.bz2
 mkdir -p ~/CodeSourcery/Sourcery_G++_Lite
 tar -C ~/CodeSourcery/Sourcery_G++_Lite --strip-components=1 -xjf arm-2009q1-203-arm-none-linux-gnueabi-i686-pc-linux-gnu.tar.bz2
 ```
 
-3.Several linux command line tools are also required, notably: 
+2. Several linux command line tools are also required, notably: 
 
 * mkimage program from u-boot-tools package to compile kernel.
 ```
@@ -62,4 +64,5 @@ are then meaningless).
 * You can run ```make TARGET.clean``` to clean an individual target.
 * In case you run in any problem that during the build process arm-none-linux-gnueabi-* files can't be found, link them to ```/usr/bin.```
 
-[1]:https://sourcery.mentor.com/GNUToolchain/package4571/public/arm-none-linux-gnueabi/arm-2009q1-203-arm-none-linux-gnueabi-i686-pc-linux-gnu.tar.bz2
+[1]:https://github.com/mindboards/ev3sources
+[2]:https://sourcery.mentor.com/GNUToolchain/package4571/public/arm-none-linux-gnueabi/arm-2009q1-203-arm-none-linux-gnueabi-i686-pc-linux-gnu.tar.bz2
