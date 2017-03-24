@@ -43,22 +43,12 @@ Execute "make TARGET" where TARGET is:
  kernel: to build Linux kernel
  u-boot: to build u-Boot
  doc: to build documentation
- clean: to clean everythingExecute "make TARGET" where TARGET is:
- lms2012: to build the lms2012 program and its libraries
- modules: to build lms2012 kernel modules
- programs: to build bytecode programs and their data files
- kernel: to build Linux kernel
- u-boot: to build u-Boot
- doc: to build documentation
  clean: to clean everything
 
 Add the ARCH=X86 argument to run for X86 platform (some targets
 are then meaningless).
-
-Add the ARCH=X86 argument to run for X86 platform (some targets
-are then meaningless).
 ```
-
+Start with making the documentation then move upwards finally building the lms2012 application.
 ##### Tips:
 * Run ```make doc.view``` to build the docs and open them in a web browser. It has lots of useful information about the EV3 - you will definitely want to have a look!
 * You can run ```make TARGET.clean``` to clean an individual target.
