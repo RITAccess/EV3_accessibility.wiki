@@ -59,10 +59,10 @@ Intitially these steps should be made.
 
 ### Uploading to SDCARD
 1. First time usage use:
- ⋅⋅1.```./format_sdcard.sh```
- ⋅⋅2. Then ```./update_sdcard.sh```
+⋅⋅1. ```./format_sdcard.sh```
+⋅⋅2. Then ```./update_sdcard.sh```
 2. All other instances:
- ⋅⋅1. Run ```./update_sdcard.sh```
+⋅⋅1. Run ```./update_sdcard.sh```
 
  
 ### Modification Tips:
