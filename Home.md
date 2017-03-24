@@ -5,7 +5,11 @@ This project is intended provide additional functionality to the existing lego f
 * [Home][1]
 * [Getting Started][2]
 * [GIT LFS][3]
+* [The LMS2012 OS][4]
+* [OS Programs][5]
 
 [1]:https://github.com/RITAccess/EV3_accessibility/wiki
 [2]:https://github.com/RITAccess/EV3_accessibility/wiki/Getting-Started
 [3]:https://github.com/RITAccess/EV3_accessibility/wiki/GIT-Large-File-Installation
+[4]:https://github.com/RITAccess/EV3_accessibility/wiki/LMS2012-Program
+[5]:https://github.com/RITAccess/EV3_accessibility/wiki/Programs
