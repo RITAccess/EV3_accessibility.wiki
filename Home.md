@@ -2,9 +2,11 @@
 This project is intended provide additional functionality to the existing lego firmware by modifying the UI kernel modules. The goal is to provide more user functionality as well as improve visibility.
 
 ### Contents
+#### General
 * [Home][1]
 * [Getting Started][2]
 * [GIT LFS][3]
+#### OS Components
 * [LMS2012][4]
 * [Modules][5]
 * [Programs][6]
