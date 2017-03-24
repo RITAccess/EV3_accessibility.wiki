@@ -55,12 +55,14 @@ Intitially these steps should be made.
 3. ```make programs```
 4. ```make modules```
 5. ```make lms2012```
-6. Upload to SDCARD
-⋅⋅1. First time usage use:
-⋅⋅⋅⋅1.```./format_sdcard.sh```
-⋅⋅⋅⋅2. Then ```./update_sdcard.sh```
-⋅⋅2. All other instances:
-⋅⋅⋅⋅1. Run ```./update_sdcard.sh```
+6. Upload to SDCARD 
+
+### Uploading to SDCARD
+1. First time usage use:
+ ⋅⋅1.```./format_sdcard.sh```
+ ⋅⋅2. Then ```./update_sdcard.sh```
+2. All other instances:
+ ⋅⋅1. Run ```./update_sdcard.sh```
 
  
 ### Modification Tips:
