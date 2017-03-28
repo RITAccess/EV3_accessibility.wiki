@@ -10,6 +10,10 @@
 * [Kernel][7]
 * [U-boot][8]
 
+#### UI
+* [UI Modifications][9]
+
+
 [1]:https://github.com/RITAccess/EV3_accessibility/wiki
 [2]:https://github.com/RITAccess/EV3_accessibility/wiki/Getting-Started
 [3]:https://github.com/RITAccess/EV3_accessibility/wiki/GIT-Large-File-Installation
@@ -18,3 +22,4 @@
 [6]:https://github.com/RITAccess/EV3_accessibility/wiki/Programs
 [7]:https://github.com/RITAccess/EV3_accessibility/wiki/Kernel
 [8]:https://github.com/RITAccess/EV3_accessibility/wiki/U-boot
+[9]:https://github.com/RITAccess/EV3_accessibility/wiki/UI
