@@ -13,6 +13,8 @@ This project is intended to provide additional functionality, accessibility, and
 * [Kernel][7]
 * [U-boot][8]
 
+#### UI
+* [UI Basics][9]
 [1]:https://github.com/RITAccess/EV3_accessibility/wiki
 [2]:https://github.com/RITAccess/EV3_accessibility/wiki/Getting-Started
 [3]:https://github.com/RITAccess/EV3_accessibility/wiki/GIT-Large-File-Installation
@@ -21,3 +23,4 @@ This project is intended to provide additional functionality, accessibility, and
 [6]:https://github.com/RITAccess/EV3_accessibility/wiki/Programs
 [7]:https://github.com/RITAccess/EV3_accessibility/wiki/Kernel
 [8]:https://github.com/RITAccess/EV3_accessibility/wiki/U-boot
+[9]:https://github.com/RITAccess/EV3_accessibility/wiki/UI
