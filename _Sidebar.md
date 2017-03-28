@@ -11,7 +11,7 @@
 * [U-boot][8]
 
 #### UI
-* [UI Modifications][9]
+* [UI Basics][9]
 
 
 [1]:https://github.com/RITAccess/EV3_accessibility/wiki
