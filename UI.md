@@ -40,3 +40,4 @@ SwitchState4:                                                         //
 SwitchState5:                                                         //
 SwitchStateEnd:                                                       //      }
 ```
+The small snippet above indicates the importance of the scheduler and how the different states are handled. 
