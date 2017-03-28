@@ -4,7 +4,6 @@ Programs are sourced from the ```~/projects/lms2012/lmssrc``` directory. These f
 This directory consists of multiple sub directories that contain the raw files that are compiled, assembled into bytecode, or converted into image stream files.
 
 # UI
-During observation I've noted that the ui.c file ( that handles OS GUI ) is located in the UI folder. It is here I believe modification to the UI can begin. As this c file contains the the structure and flow of the UI rather than being purely an API file. 
-
+The source for the UI handling is located in the file ```~/projects/lms2012/lmssrc/ui/ui.lms```. According to the makefile, the file will be assemblied into bytecode and the finished assembly is stored into ```~/projects/lms2012/lmmsrce/ui/ui```. When ```make programs``` is invoked in the ```open_first``` directory, these files will be assembled and copied to the ```~/projects/lms2012/lms2012``` directory so that when ```make lms2012``` is invoked these new modifications will be reflected in the program.
 # Tools
 The raw files for Tools are also located in this directory and will be added and/or modified. 
