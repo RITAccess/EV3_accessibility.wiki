@@ -13,6 +13,9 @@
 #### UI
 * [UI Basics][9]
 
+##### UI Fonts
+* [Font Modifications][10]
+
 
 [1]:https://github.com/RITAccess/EV3_accessibility/wiki
 [2]:https://github.com/RITAccess/EV3_accessibility/wiki/Getting-Started
@@ -23,3 +26,4 @@
 [7]:https://github.com/RITAccess/EV3_accessibility/wiki/Kernel
 [8]:https://github.com/RITAccess/EV3_accessibility/wiki/U-boot
 [9]:https://github.com/RITAccess/EV3_accessibility/wiki/UI
+[10]:https://github.com/RITAccess/EV3_accessibility/wiki/Font-Modifications
