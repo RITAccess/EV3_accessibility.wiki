@@ -5,7 +5,10 @@ Source files for the UI are located in ```~/projects/lms2012/lmssrc/ui```. When 
 The UI.lms file once opened can be very daunting at first glance, here is the basic flow of the program:
 
 ### Main
-The main body of the virtual machine thread contains handlers for invoking firmware updating the portion before ```ShowVersionWait``` label, the update handle ( the ```ShowVersionWait``` label), and finally invoking the startup screen and scheduler (the ```DontShowVersion``` label).
+The main body of the virtual machine thread contains handlers for:
+* invoking firmware updating the portion before ```ShowVersionWait``` label
+* the update handle ( the ```ShowVersionWait``` label),
+* finally invoking the startup screen and scheduler (the ```DontShowVersion``` label).
 
 ### Call(Scheduler) - State Switching and UI
 Once startup is complete, the initial thread is pushed into the background and the scheduler is invoked.
