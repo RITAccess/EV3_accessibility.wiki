@@ -6,9 +6,9 @@ The UI.lms file once opened can be very daunting at first glance, here is the ba
 
 ### Main
 The main body of the virtual machine thread contains handlers for:
-* invoking firmware updating the portion before ```ShowVersionWait``` label
-* the update handle ( the ```ShowVersionWait``` label),
-* finally invoking the startup screen and scheduler (the ```DontShowVersion``` label).
+* invoking firmware update, the portion before ```ShowVersionWait``` label
+* the actual update handler, the code within ```ShowVersionWait``` label
+* Invoking the startup screen and scheduler, the ```DontShowVersion``` label
 
 ### Call(Scheduler) - State Switching and UI
 Once startup is complete, the initial thread is pushed into the background and the scheduler is invoked.
