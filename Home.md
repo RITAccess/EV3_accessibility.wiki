@@ -5,7 +5,7 @@ This project is intended to provide additional functionality, accessibility, and
 #### General
 * [Home][1]
 * [Getting Started][2]
-* [GIT LFS][3]
+  * [GIT LFS][3]
 #### OS Components
 * [LMS2012][4]
 * [Modules][5]
@@ -15,7 +15,7 @@ This project is intended to provide additional functionality, accessibility, and
 
 #### UI
 * [UI Basics][9]
- * [Font Modifications][10]
+* [Font Modifications][10]
 * [Tool Additions][11]
 
 [1]:https://github.com/RITAccess/EV3_accessibility/wiki
