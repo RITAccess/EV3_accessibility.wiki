@@ -2,7 +2,8 @@
 This project is intended to provide additional functionality, accessibility, and to improve the user experience via modification of the UI kernel modules that exist in the Lego firmware. 
 
 ### To-Do Quick Links
--[ ] [Tools][12]https://github.com/RITAccess/EV3_accessibility/wiki/Tools#to-do
+- [ ] [Tools][12]
+- [ ] [Font Mods][13]
 
 ### Table of Contents
 #### General
