@@ -1,10 +1,6 @@
 # Welcome to the EVA wiki!
 This project is intended to provide additional functionality, accessibility, and to improve the user experience via modification of the UI kernel modules that exist in the Lego firmware. 
 
-### To-Do Quick Links
-- [ ] [Tools][12]
-- [ ] [Font Mods][13]
-
 ### Table of Contents
 #### General
 * [Home][1]
@@ -33,5 +29,3 @@ This project is intended to provide additional functionality, accessibility, and
 [9]:https://github.com/RITAccess/EV3_accessibility/wiki/UI
 [10]:https://github.com/RITAccess/EV3_accessibility/wiki/Font-Modifications
 [11]:https://github.com/RITAccess/EV3_accessibility/wiki/Tools
-[12]:https://github.com/RITAccess/EV3_accessibility/wiki/Tools#to-do
-[13]:https://github.com/RITAccess/EV3_accessibility/wiki/Font-Modifications#to-do
