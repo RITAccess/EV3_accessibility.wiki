@@ -12,8 +12,6 @@
 
 #### UI
 * [UI Basics][9]
-
-##### UI Fonts
 * [Font Modifications][10]
 
 
