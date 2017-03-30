@@ -64,7 +64,7 @@ The APP variable shall contain the Tools name and nothing else.
 This path specifies the install location in ```~/projects/lms2012/lms2012/Linux_<Arch>/<APP_PATH>```.
 Since this variable is set as tools, the Accessibility tool will be installed in ```~/projects/lms2012/lms2012/Linux_<Arch>/tools```.
 
-### PROGRAMS
+#### PROGRAMS
 This variable specifies the tools source programs, in this case it is set to Accessibility. There is no need to add file extensions as the make rules link the file name to the correct extension.
 
 #### ICON
