@@ -1,3 +1,6 @@
+ToDo
+- [ ] Inject new font sizes to allow for more flexibility in font sizes.
+
 # Sources
 Reviewing the source code, I have found that the two vital files needed for modification are located in the directory ```~/projects/lms2012/c_ui/source```. These files are the following:
 
