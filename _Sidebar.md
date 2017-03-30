@@ -2,7 +2,7 @@
 #### General
 * [Home][1]
 * [Getting Started][2]
-* [GIT LFS][3]
+  * [GIT LFS][3]
 #### OS Components
 * [LMS2012][4]
 * [Modules][5]
@@ -13,7 +13,7 @@
 #### UI
 * [UI Basics][9]
 * [Font Modifications][10]
-
+* [Tool Additions][11]
 
 [1]:https://github.com/RITAccess/EV3_accessibility/wiki
 [2]:https://github.com/RITAccess/EV3_accessibility/wiki/Getting-Started
@@ -25,3 +25,4 @@
 [8]:https://github.com/RITAccess/EV3_accessibility/wiki/U-boot
 [9]:https://github.com/RITAccess/EV3_accessibility/wiki/UI
 [10]:https://github.com/RITAccess/EV3_accessibility/wiki/Font-Modifications
+[11]:https://github.com/RITAccess/EV3_accessibility/wiki/Tools
