@@ -4,7 +4,7 @@ With a screen size set with the values ```Height = 128 ; Width = 178``` it is im
 # Modification
 In order to select a menu item in the new menu modifications to the UI.lms file must be made. Below are starting points.
 
-## Screen Handling
+## Screen Selection
 Selecting the left or right buttons updates a STATE variable which is handled in a switch case:
 ```                                                              
                                                                       //      switch (State)
@@ -53,4 +53,6 @@ StateLtEqLast:                                                        //      }
 This specific portion assigns the state once the horizontal buttons have been pressed. Once a state has been assigned and checked, a new variable will need to be made that indicates the user has confirmed confirmation ( pressed the enter button ). This new variable will be used in the state switch cases. If the enter button has been pressed, the subroutine for a screen will be invoked. 
 
 ### Drawing Modifications
-TBC
+Drawing sources are located in the UI makefile, it specifies the sources for each individual screen. The locations that must be modified are in the individual subroutines that handle screen display such as ```PlayrecentScreen```
+
+The menu drawings, I feel, should be made to display within the switch statements since the scheduler subroutine will be responsible for grabbing the 'enter' key input. 
