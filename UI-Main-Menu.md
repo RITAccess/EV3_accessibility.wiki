@@ -20,7 +20,7 @@ NotSelected:							      //      else
 SelectDone:	
 ```
 
-### Implementing Menu Selection - Switching to Sub Menus
+## Implementing Menu Selection - Switching to Sub Menus
 The First 2 values in the switch statement
 ```
                                                                       //      switch (State)
@@ -56,3 +56,6 @@ SwitchState2:                                                         //
 ```
 Updating and drawing of the menu was done in the scheduler ( since it's the menu ), once a user confirmed their selection the confirmation flag is toggled high and the menu is able to call its corresponding sub menu routine. 
 
+## Implementing Menu Selection - The Graphics
+Since the UI is nothing but bitmaps I created 4 new images to be used as the main menu.
+![PlayRecent Selection](https://raw.githubusercontent.com/RITAccess/EV3_accessibility/master/lms2012/lmssrc/ui/115x178_EV3MainMenu_PLAYLAST_BUTTON.bmp)
