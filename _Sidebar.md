@@ -14,6 +14,7 @@
 * [UI Basics][9]
 * [Font Modifications][10]
 * [Tool Additions][11]
+* [UI Main Menu][12]
 
 [1]:https://github.com/RITAccess/EV3_accessibility/wiki
 [2]:https://github.com/RITAccess/EV3_accessibility/wiki/Getting-Started
@@ -26,3 +27,4 @@
 [9]:https://github.com/RITAccess/EV3_accessibility/wiki/UI
 [10]:https://github.com/RITAccess/EV3_accessibility/wiki/Font-Modifications
 [11]:https://github.com/RITAccess/EV3_accessibility/wiki/Tools
+[12]:https://github.com/RITAccess/EV3_accessibility/wiki/UI-Main-Menu
