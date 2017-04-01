@@ -1,5 +1,5 @@
 # Welcome to the EVA wiki!
-This project is intended to provide additional functionality, accessibility, and to improve the user experience via modification of the UI kernel modules that exist in the Lego firmware. 
+This project is intended to provide additional functionality, accessibility, and to improve the overall user experience via modification of the UI that exist in the Lego firmware.
 
 ### Table of Contents
 #### General
