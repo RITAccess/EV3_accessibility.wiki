@@ -75,3 +75,4 @@ Since the UI is nothing but bitmaps I created 4 new images to be used as the mai
 
 ![Settings Selection](https://raw.githubusercontent.com/RITAccess/EV3_accessibility/master/lms2012/lmssrc/ui/115x178_EV3MainMenu_TOOLS_BUTTON.bmp)
 
+Currently by default menus are selected by using the horizontal buttons on the EV3 brick then selecting Enter ( the middle button). In order to make the usage more intuitive, I would like to implement both axis of movement (x & y ). However I believe that the vertical axis is tied to sub menu usage while the horizontal is for menu selection. This is very heavily relied on as simply moving left or right while in a sub menu invokes the main menu.
