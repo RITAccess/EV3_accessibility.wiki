@@ -20,7 +20,7 @@ NotSelected:							      //      else
 SelectDone:	
 ```
 
-### Implementing Menu Selection - Sub Menus
+### Implementing Menu Selection - Switching to Sub Menus
 The First 2 values in the switch statement
 ```
                                                                       //      switch (State)
