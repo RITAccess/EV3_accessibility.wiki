@@ -58,4 +58,15 @@ Updating and drawing of the menu was done in the scheduler ( since it's the menu
 
 ## Implementing Menu Selection - The Graphics
 Since the UI is nothing but bitmaps I created 4 new images to be used as the main menu.
+*Play Recent Menu Selected*
 ![PlayRecent Selection](https://raw.githubusercontent.com/RITAccess/EV3_accessibility/master/lms2012/lmssrc/ui/115x178_EV3MainMenu_PLAYLAST_BUTTON.bmp)
+
+*Filesystem Menu Selected*
+![PlayRecent Selection](https://raw.githubusercontent.com/RITAccess/EV3_accessibility/master/lms2012/lmssrc/ui/115x178_EV3MainMenu_FILESYSTEM_BUTTON.bmp)
+
+*Brick Apps Menu Selected*
+![PlayRecent Selection](https://raw.githubusercontent.com/RITAccess/EV3_accessibility/master/lms2012/lmssrc/ui/115x178_EV3MainMenu_BRICKAPPS_BUTTON.bmp)
+
+*Settings Menu Selected*
+![PlayRecent Selection](https://raw.githubusercontent.com/RITAccess/EV3_accessibility/master/lms2012/lmssrc/ui/115x178_EV3MainMenu_SETTINGS_BUTTON.bmp)
+
