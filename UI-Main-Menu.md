@@ -1,5 +1,5 @@
 # Design
-With a screen size set with the values ```Height = 128 ; Width = 178``` it is important to design the UI to provide maximum information. After consultation with Dr. Ludi, the best method of implementing the UI main menu would be by splitting the screen into 4 quadrants and displaying each menu tab once a tab is selected and clicked.
+With a physical screen size limited to a height of 127 pixels and a width of 177 pixels it is important to design the UI to provide maximum information. After consultation with Dr. Ludi, the best method of implementing the UI main menu would be by splitting the screen into 4 quadrants and displaying each menu tab once a tab is selected and clicked.
 
 # Modifications
 ## Implementing Menu Selection - UI ENTER
