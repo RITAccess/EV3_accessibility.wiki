@@ -1,6 +1,11 @@
 # Welcome to the EVA wiki!
 This project is intended to provide additional functionality, accessibility, and to improve the overall user experience via modification of the UI that exist in the Lego firmware.
 
+### Objectives
+- [ ] Reformat UI to use new font(s).
+- [ ] Inject larger Font to UI Modules.
+- [x] Implement 2x2 Main Menu.
+
 ### Table of Contents
 #### General
 * [Home][1]
