@@ -4,6 +4,44 @@ Reviewing the source code, I have found that the two vital files needed for modi
 * d_lcd.c
 * c_ui.c
 
+They manage display functions and fonts. The bitmaps associated with the fonts are technically stored in the same directory, however after closer examination their sources are found in the directory:
+```~/projects/lms2012/lmssrc/c_ui```
+This was evident after examining the Makefile located in this directory. Simply put, any new bitmaps for fonts will be stored in this directory and the Makefile will be invoked. Additions to the make file will be required to include the new font sources. They will be covered in the next section.
+
+# Modifying the Makefile
+Since the Makefile is relatively small, I shall include it and display changes.
+```
+APP = c_ui
+INSTALL_TO = source
+
+# The following lines indicate the raw files to be included.
+GRAPHICS_XBM = small_icons menu_icons normal_icons large_icons arrow_icons \
+               small_font normal_font large_font tiny_font keyboardc keyboardn \
+               keyboards mindstorms Ani1x Ani2x Ani3x Ani4x Ani5x Ani6x POP2 \
+               POP3 PCApp
+
+# The following lines dictate the name that will be known to the C files during their compilation.
+small_icons_SOURCE = 16x8_TopBar_Icons
+menu_icons_SOURCE = 16x12_MenuItems
+normal_icons_SOURCE = 24x12_Files_Folders_Settings
+large_icons_SOURCE = 24x22_Yes_No_OFF_FILEOps
+arrow_icons_SOURCE = 8x12_miniArrows
+small_font_SOURCE = brick_font_2011_v1.3-bold
+normal_font_SOURCE = brick_font_2011_v1.3-regular
+large_font_SOURCE = brick_font_LARGE
+tiny_font_SOURCE = small_font
+keyboardc_SOURCE = KEY_CAPCHAR
+keyboardn_SOURCE = KEY_NumSymb
+keyboards_SOURCE = KEY_SmCHAR
+mindstorms_SOURCE = mindstorms
+POP2_SOURCE = 144x48_POP2
+POP3_SOURCE = 144x65_POP3
+PCApp_SOURCE = 24x12_PCApp
+
+include ../rules.mk
+``` 
+As observed with the added comments, the variable ```GRAPHICS_XBM``` shall store raw sources. Below these inclusions are multiple variables whose names will be actually known to the C files at compilation time. 
+
 # Modifying d_lcd.c
 In order to inject new fonts, IE fonts that are actually visible for once, modification to d_lcd.c must be made. 
 The reason for this lies in the following snippet of code (lines 734 - 787 of the unmodified source) :
@@ -66,7 +104,11 @@ FONTINFO  FontInfo[] =
 
 The above lines indicate a method of storing Font information, as well as already defined fonts from the manufacturer. By modifying this initial structure, it is possible to provide fonts that can be easily view-able by users with visual impairment.
 
-## Hello World and Testing
+## Injection
+Three font sizes with the heights, 14, 16, and 18 pixels will be injected into the display modules. 
+
+
+## Hello World and Testing New Fonts
 Once modifications are made, the hello world program will be modified to include the UI_Draw function with the operand command 'select_font' :
 ```
 vmthread MAIN
@@ -80,12 +122,4 @@ vmthread MAIN
 }
 ```
 
-Here the addition is ```UI_DRAW(SELECT_FONT, # )``` where the number will be the corresponding index value for the new font that was injected into the d_lcd.c file. 
-
-# c_ui.c Modifications
-More about this later . . . 
-
-
-### To-Do
-- [ ] Inject new font sizes to allow for more flexibility in font sizes.
-
+Here the addition is ```UI_DRAW(SELECT_FONT, # )``` where the number will be the corresponding index value for the new font that was injected into the d_lcd.c file.
