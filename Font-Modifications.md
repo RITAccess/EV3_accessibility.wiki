@@ -20,7 +20,8 @@ GRAPHICS_XBM = small_icons menu_icons normal_icons large_icons arrow_icons \
                keyboards mindstorms Ani1x Ani2x Ani3x Ani4x Ani5x Ani6x POP2 \
                POP3 PCApp
 
-# The following lines dictate the name that will be known to the C files during their compilation.
+# The following lines dictate the name that will be known 
+# to the C files during their compilation.
 small_icons_SOURCE = 16x8_TopBar_Icons
 menu_icons_SOURCE = 16x12_MenuItems
 normal_icons_SOURCE = 24x12_Files_Folders_Settings
@@ -105,8 +106,12 @@ FONTINFO  FontInfo[] =
 The above lines indicate a method of storing Font information, as well as already defined fonts from the manufacturer. By modifying this initial structure, it is possible to provide fonts that can be easily view-able by users with visual impairment.
 
 ## Injection
-Three font sizes with the heights, 14, 16, and 18 pixels will be injected into the display modules. 
+Three font sizes with the heights, 14, 16, and 18 pixels will be injected into the display modules. Luckily the d_lcd.c file contains all necessary primitive functions for drawing to the LCD. After closer examination of the primitive function ```dLcdDrawChar```, I have noticed that all font sizes should be handled by the function and may not require modifications.
 
+- [ ] 1. Create the new bitmaps for the fonts. 
+- [ ] 2. Inject the new array items to the FontInfo structure.
+- [ ] 3. Test Each font type, via Hello World. 
+- [ ] 4. Upon confirmation of font to use, modify UI to fit new font.
 
 ## Hello World and Testing New Fonts
 Once modifications are made, the hello world program will be modified to include the UI_Draw function with the operand command 'select_font' :
