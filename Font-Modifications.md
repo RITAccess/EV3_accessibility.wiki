@@ -1,3 +1,4 @@
+*TIP* All modifications will be set via the main make file by invoking ```make modules```.
 # Sources
 Reviewing the source code, I have found that the two vital files needed for modification are located in the directory ```~/projects/lms2012/c_ui/source```. These files are the following:
 
