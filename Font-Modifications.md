@@ -1,4 +1,7 @@
-**TIP** All modifications will be set via the main make file by invoking ```make modules```.
+**TIP** All modifications to c_ui will be set via the main make file by invoking ```make lms2012``` according to the main make file.
+
+**TIP** Since bitmaps will be included to lmssrc/c_ui directory invoke the Makefile in the directory or use ```make programs```.
+
 # Sources
 Reviewing the source code, I have found that the two vital files needed for modification are located in the directory ```~/projects/lms2012/c_ui/source```. These files are the following:
 
