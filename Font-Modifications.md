@@ -112,6 +112,24 @@ The above lines indicate a method of storing Font information, as well as alread
 ## Injection
 Three font sizes with the heights, 14, 16, and 18 pixels will be injected into the display modules. Luckily the d_lcd.c file contains all necessary primitive functions for drawing to the LCD. After closer examination of the primitive function ```dLcdDrawChar```, I have noticed that all font sizes should be handled by the function and may not require modifications.
 
+In order to provide additional FontType definitions, additions were made to ```~/projects/lms2012/lms2012/source/bytecodes.h``` simply put I added a line to define the next font size:
+```
+typedef   enum
+{
+  NORMAL_FONT                   = 0,
+  SMALL_FONT                    = 1,
+  LARGE_FONT                    = 2,
+  TINY_FONT                     = 3,
+  AL_FONT                       = 4,
+
+  FONTTYPES                             //!< Maximum font types supported by the VM
+                                        // The AL_FONT (access Large FONT) was added for easy selections.
+}
+FONTTYPE;
+```
+Currently, the only font injected is the 16px font size, which is classified as AL_FONT ( access_large_font ), however since I will be adding a 14px font and an 18px this will likely be changed to be AN_FONT (access_normal_font) since this will be the default size.
+
+
 - [ ] 1. Create the new bitmaps for the fonts. 
 - [ ] 2. Inject the new array items to the FontInfo structure.
 - [ ] 3. Test Each font type, via Hello World. 
