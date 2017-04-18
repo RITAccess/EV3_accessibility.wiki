@@ -130,10 +130,56 @@ FONTTYPE;
 Currently, the only font injected is the 16px font size, which is classified as AL_FONT ( access_large_font ), however since I will be adding a 14px font and an 18px this will likely be changed to be AN_FONT (access_normal_font) since this will be the default size.
 
 
-- [ ] 1. Create the new bitmaps for the fonts. 
-- [ ] 2. Inject the new array items to the FontInfo structure.
-- [ ] 3. Test Each font type, via Hello World. 
+- [x] 1. Create the new bitmaps for the fonts. 
+- [x] 2. Inject the new array items to the FontInfo structure.
+- [x] 3. Test Each font type, via Hello World. 
 - [ ] 4. Upon confirmation of font to use, modify UI to fit new font.
+
+## Modifying the Browser
+Since a large majority of the UI involves browsing, it will be essential to modify the cUiBrowser function located in the ```c_ui.c``` file in the ```c_ui``` directory. Oddly enough, the portion for the browser seems to be commented out ( possible issue with my editor? ), however since it is the only function call with the name I have decided to modify the function to see if there are any results. 
+
+The following section in the cUiBrowser function contains the necessary portion to modify.
+```
+//* INIT *****************************************************************************************************
+
+    // Define screen
+    (*pB).ScreenStartX  =  X;
+    (*pB).ScreenStartY  =  Y;
+    (*pB).ScreenWidth   =  X1;
+    (*pB).ScreenHeight  =  Y1;
+
+    // calculate lines on screen
+    (*pB).LineSpace     =  5;
+    (*pB).IconHeight    =  dLcdGetIconHeight(NORMAL_ICON);
+    (*pB).LineHeight    =  (*pB).IconHeight + (*pB).LineSpace;
+    (*pB).Lines         =  ((*pB).ScreenHeight / (*pB).LineHeight);
+
+    // Although this entire section is commented out, I feel as though this is the appropriate area to make additions.
+    // calculate chars and lines on screen
+    (*pB).CharWidth     =  dLcdGetFontWidth(NORMAL_FONT);
+    (*pB).CharHeight    =  dLcdGetFontHeight(NORMAL_FONT);
+    (*pB).IconWidth     =  dLcdGetIconWidth(NORMAL_ICON);
+    (*pB).Chars         =  (((*pB).ScreenWidth - (*pB).IconWidth) / (*pB).CharWidth);
+
+    // calculate start of icon
+    (*pB).IconStartX    =  cUiAlignX((*pB).ScreenStartX);
+    (*pB).IconStartY    =  (*pB).ScreenStartY + (*pB).LineSpace / 2;
+
+    // calculate start of text
+    (*pB).TextStartX    =  cUiAlignX((*pB).ScreenStartX + (*pB).IconWidth);
+    (*pB).TextStartY    =  (*pB).ScreenStartY + ((*pB).LineHeight - (*pB).CharHeight) / 2;
+
+```
+Specifically the these lines are of interest:
+```
+    // Although this entire section is commented out, I feel as though this is the appropriate area to make additions.
+    // calculate chars and lines on screen
+    (*pB).CharWidth     =  dLcdGetFontWidth(NORMAL_FONT);
+    (*pB).CharHeight    =  dLcdGetFontHeight(NORMAL_FONT);
+    (*pB).IconWidth     =  dLcdGetIconWidth(NORMAL_ICON);
+    (*pB).Chars         =  (((*pB).ScreenWidth - (*pB).IconWidth) / (*pB).CharWidth);
+```
+Since we have injected a new font defined as ```AL_FONT```, swapping this for the ```NORMAL_FONT``` should render the desired results.
 
 ## Hello World and Testing New Fonts
 Once modifications are made, the hello world program will be modified to include the UI_Draw function with the operand command 'select_font' :
