@@ -1,3 +1,8 @@
+**TO-DO**
+- [x] 1. Create the new bitmaps for the fonts. 
+- [x] 2. Inject the new array items to the FontInfo structure.
+- [x] 3. Test Each font type, via Hello World. 
+- [ ] 4. Upon confirmation of font to use, modify UI to fit new font.
 **TIP** All modifications to c_ui will be set via the main make file by invoking ```make lms2012``` according to the main make file.
 
 **TIP** Since bitmaps will be included to lmssrc/c_ui directory invoke the Makefile in the directory or use ```make programs```.
@@ -129,12 +134,6 @@ FONTTYPE;
 ```
 Currently, the only font injected is the 16px font size, which is classified as AL_FONT ( access_large_font ), however since I will be adding a 14px font and an 18px this will likely be changed to be AN_FONT (access_normal_font) since this will be the default size.
 
-
-- [x] 1. Create the new bitmaps for the fonts. 
-- [x] 2. Inject the new array items to the FontInfo structure.
-- [x] 3. Test Each font type, via Hello World. 
-- [ ] 4. Upon confirmation of font to use, modify UI to fit new font.
-
 ## Modifying the Browser
 Since a large majority of the UI involves browsing, it will be essential to modify the cUiBrowser function located in the ```c_ui.c``` file in the ```c_ui``` directory. Oddly enough, the portion for the browser seems to be commented out ( possible issue with my editor? ), however since it is the only function call with the name I have decided to modify the function to see if there are any results. 
 
@@ -191,9 +190,6 @@ The corresponding default switch case correlates with the actual font drawing:
                     dLcdDrawText((*UiInstance.pLcd).Lcd,Color,(*pB).TextStartX + Indent,(*pB).TextStartY + (Tmp * (*pB).LineHeight),AL_FONT,(*pB).Text); // NORMAL_FONT -> AL_FONT
                   }
                   break;
-
-
-
 ```
 The lines in interest start on line 4407 ( as of now ) and continue to 4504. This lines will likely need to be modified in the future if larger icons wish to be used. The locations near the end of this selection also handle some of the visual aesthetics to the browser capabilities and will be modified to the liking of Dr. Ludi.
 
