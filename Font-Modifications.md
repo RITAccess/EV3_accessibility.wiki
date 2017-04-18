@@ -181,6 +181,22 @@ Specifically the these lines are of interest:
 ```
 Since we have injected a new font defined as ```AL_FONT```, swapping this for the ```NORMAL_FONT``` should render the desired results. After modifications, the actual font used to print the names was not modified however the 'selection' was modified and would fit the new font once added.
 
+After digging through the C_UI.c file some more, I have found what I now believe to be the actual font handlers, the previous information handled selection sizing, which would of have to been modded as well.
+The corresponding default switch case correlates with the actual font drawing:
+```
+                  default :
+                  {
+                    // After careful examination, it would seem at this location NORMAL_FONT will be changed to AL_FONT    search: BROWSERFONT
+                    Indent  =  (((*pB).Chars - 1) - (DATA16)strlen((char*)(*pB).Text)) * (*pB).CharWidth;
+                    dLcdDrawText((*UiInstance.pLcd).Lcd,Color,(*pB).TextStartX + Indent,(*pB).TextStartY + (Tmp * (*pB).LineHeight),AL_FONT,(*pB).Text); // NORMAL_FONT -> AL_FONT
+                  }
+                  break;
+
+
+
+```
+The lines in interest start on line 4407 ( as of now ) and continue to 4504. This lines will likely need to be modified in the future if larger icons wish to be used. The locations near the end of this selection also handle some of the visual aesthetics to the browser capabilities and will be modified to the liking of Dr. Ludi.
+
 ## Hello World and Testing New Fonts
 Once modifications are made, the hello world program will be modified to include the UI_Draw function with the operand command 'select_font' :
 ```
