@@ -179,7 +179,7 @@ Specifically the these lines are of interest:
     (*pB).IconWidth     =  dLcdGetIconWidth(NORMAL_ICON);
     (*pB).Chars         =  (((*pB).ScreenWidth - (*pB).IconWidth) / (*pB).CharWidth);
 ```
-Since we have injected a new font defined as ```AL_FONT```, swapping this for the ```NORMAL_FONT``` should render the desired results.
+Since we have injected a new font defined as ```AL_FONT```, swapping this for the ```NORMAL_FONT``` should render the desired results. After modifications, the actual font used to print the names was not modified however the 'selection' was modified and would fit the new font once added.
 
 ## Hello World and Testing New Fonts
 Once modifications are made, the hello world program will be modified to include the UI_Draw function with the operand command 'select_font' :
