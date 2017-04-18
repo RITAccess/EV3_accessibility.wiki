@@ -3,6 +3,7 @@
 - [x] 2. Inject the new array items to the FontInfo structure.
 - [x] 3. Test Each font type, via Hello World. 
 - [ ] 4. Upon confirmation of font to use, modify UI to fit new font.
+
 **TIP** All modifications to c_ui will be set via the main make file by invoking ```make lms2012``` according to the main make file.
 
 **TIP** Since bitmaps will be included to lmssrc/c_ui directory invoke the Makefile in the directory or use ```make programs```.
