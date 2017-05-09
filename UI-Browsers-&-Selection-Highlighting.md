@@ -1,0 +1,8 @@
+## UI Browsers
+With the larger text injected and implemented in the browser display, longer sentences will be cut off when displayed. With the browser as is, currently 6 characters can be displayed. In order to provide a better user experience and to convey the necessary information modifications to the browser display must be made to display the entirety of the string. The goal is to implement frame printing ( segments of the text are displayed, then after a brief pause the next segment is printed ), and once that is working implement a smooth marquee type of text display.
+
+## Selections and Marquee Display
+The browser by default highlights the active item, this way the use knows what specific item will be selected upon confirmation. The hope was to utilize the controls within the pre-existing code to provide a marquee display of the currently highlighted item. However after numerous attempts and examinations of the code, I have been unsuccessful in forcing the screen to update the selected string marquee due to scoping issues. Since the browser is only updated at the end of the browser function, selected text instances cannot be updated in any sort of marquee/frame fashion.
+
+## Possibilities
+In order to obtain a functioning display of selected text, the Browser function would have to be completely modified or a special structure must be used to obtain all the information about the selected string ( location, string value, etc ) in order to allow the browser to detect whether or not the user has moved to a new selection. If the user has not, the browser would then handle updating the selected strings frame thus providing the marquee functionality.   
