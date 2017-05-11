@@ -3,8 +3,8 @@ This project is intended to provide additional functionality, accessibility, and
 
 ### Objectives
 - [ ] Reformat UI to use new font(s).
-- [x] Inject larger Font to UI Modules.
-- [x] Implement 2x2 Main Menu.
+- [x] Inject larger font(s) for UI usage, and general program usage.
+- [x] Implement a large Main Menu.
 
 ### Table of Contents
 #### General
