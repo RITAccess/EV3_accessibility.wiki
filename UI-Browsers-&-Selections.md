@@ -6,7 +6,7 @@ With the larger text injected and implemented in the browser display, longer sen
 After some careful examination and widening my scope of observation, I have noticed that the structure ```UiInstance.Browser``` is used to store specific information about the browser. The browser function in the ```c_ui.c``` source code copies an instantiation of the UiInstance.Browser structure. Perhaps the UiInstance.Browser can be modified to include a counter value that increments at each frame refresh, to provide a means of incrementing through a display string.
 
 ## c_ui.h
-Silly of me! I forgot to check the header file.
+Silly of me! I forgot to check the header file. The header file for the UI contains the structure that handles the Browser structure.
 ```
 #define   TEXTSIZE      24
 
@@ -71,4 +71,23 @@ typedef   struct
 BROWSER;
 
 ```
+This file can be modified to include a variable to increment, and any other additional variables required to store the create the scrolling text illusion. 
+
+## Implementing Text Scrolling for Selected Text
+Since we know that only one item can be highlighted for selection, we can store enough information to provide for the coverage of this one instantiation. 
+### Additions
+```
+  DATA16   ScrollOffset;             // The 'counter', utilized to start the text printout at the given start.
+  DATA16   SelectLength;             // The length of the currently selected 
+  DATA8    SelectText[MAX_FILENAME_SIZE];    // The value of the selected text, to determine states of counter.
+  DATA16   DeltaT;                    // Storage that increments continuously, divided by constant (500?) to 
+                                     //    Determing the ScrollOffset.
+  DATA8    Reverse;                  // Flag to increment back to beginning, once end has been reached.
+```
+
+## Results
+Unfortunately all implementations are at the mercy of the physical hardware, even by invoking the LCD update driver function. Another unexpected issue that arose was the apparent truncation of filenames. If the filename extended past the draw-able screen, the string was truncated and amended with NULLS somewhere during normal program operation. If the string was ```BrkPrograms```, the text will be drawn ```BrkProg...```, and on selection the new text would be drawn ```rkPro......```.
+
+In order to provide the necessary functionality, I feel more modification to the overall design of the UI would have to be made. Perhaps one single file can be displayed on screen, with any text overflow written underneath. 
+
 
