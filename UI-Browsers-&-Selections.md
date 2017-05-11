@@ -1,4 +1,4 @@
-**Tip** This portion modifies ```c_ui.c```
+**Mods** This portion modifies ```c_ui.c``` & ```c_ui.h```
 ## UI Browsers
 With the larger text injected and implemented in the browser display, longer sentences will be cut off when displayed. With the browser as is, currently 6 characters can be displayed. In order to provide a better user experience and to convey the necessary information modifications to the browser display must be made to display the entirety of the string. The goal is to implement frame printing ( segments of the text are displayed, then after a brief pause the next segment is printed ), and once that is working implement a smooth marquee type of text display.
 
