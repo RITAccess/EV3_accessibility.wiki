@@ -32,6 +32,11 @@ Clone the repository  by
 git clone git://github.com/RITAccess/EV3_accessibility.git ~/projects
 ```
 
+# Link the UART Emulator
+```
+ln -s ~/projects/extra/linux-03.20.00.13/pru-firmware-05-31-2011-1423-v3.0/pru/firmware/bin/PRU_SUART_Emulation.bin PRU_SUART_Emulation.bin
+```
+
 # Building the Code
 ```
 cd ~/projects/lms2012/open_first
