@@ -7,6 +7,8 @@ wget https://sourcery.mentor.com/GNUToolchain/package4571/public/arm-none-linux-
 mkdir -p ~/CodeSourcery/Sourcery_G++_Lite
 tar -C ~/CodeSourcery/Sourcery_G++_Lite --strip-components=1 -xjf arm-2009q1-203-arm-none-linux-gnueabi-i686-pc-linux-gnu.tar.bz2
 echo 'PATH="$PATH:~/CodeSourcery/Sourcery_G++_Lite/bin"' >> ~/.profile
+sudo cp --symbolic-link ~/CodeSourcery/Sourcery_G++_Lite/bin/* /usr/bin/
+
 ```
 
 2. Several linux command line tools are also required, notably: 
