@@ -8,6 +8,7 @@ mkdir -p ~/CodeSourcery/Sourcery_G++_Lite &&
 tar -C ~/CodeSourcery/Sourcery_G++_Lite --strip-components=1 -xjf arm-2009q1-203-arm-none-linux-gnueabi-i686-pc-linux-gnu.tar.bz2
 echo 'PATH="$PATH:~/CodeSourcery/Sourcery_G++_Lite/bin"' >> ~/.profile
 echo 'PATH="$PATH:~/CodeSourcery/Sourcery_G++_Lite/bin"' >> ~/.bashrc
+sudo cp --symbolic-link ~/CodeSourcery/Sourcery_G++_Lite/bin/* /usr/bin/
 
 ```
 
