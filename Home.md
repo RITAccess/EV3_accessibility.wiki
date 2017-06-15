@@ -26,6 +26,12 @@ This project is intended to provide additional functionality, accessibility, and
 * [UI Main Menu][12]
 * [UI Browsers & Selections][13]
 
+#### Inter-Communication Interface
+* [UART Communication][14]
+
+#### Application Program Interfaces
+* [Python API][15]
+
 [1]:https://github.com/RITAccess/EV3_accessibility/wiki
 [2]:https://github.com/RITAccess/EV3_accessibility/wiki/Getting-Started
 [3]:https://github.com/RITAccess/EV3_accessibility/wiki/GIT-Large-File-Installation
@@ -39,3 +45,5 @@ This project is intended to provide additional functionality, accessibility, and
 [11]:https://github.com/RITAccess/EV3_accessibility/wiki/Tools
 [12]:https://github.com/RITAccess/EV3_accessibility/wiki/UI-Main-Menu
 [13]:https://github.com/RITAccess/EV3_accessibility/wiki/UI-Browsers-&-Selections
+[14]:https://github.com/RITAccess/EV3_accessibility/wiki/UART-Communication
+[15]:https://github.com/RITAccess/EV3_accessibility/wiki/Python-API
