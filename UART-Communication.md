@@ -9,5 +9,7 @@ Since the source code used did not enable the UART interface by default, a few k
 #define   TERMINAL_ENABLED      1       //!< DEBUG terminal enabled (0 = disabled, 1 = enabled)
 #define   DEBUG_UART            0       //!< UART used for debug (0 = port1, 1 = port2, ... 4 = none)
 ```
-Above, TERMINAL_ENABLED was set to 1, and DEBUG_UART was set to 0 ( to utilize port 1 ). If DEBUG is enabled, errors are found during compilation in the sources for the LMS2012 program caused by errors in ```/source/c_bt.c
-```. 
+Above, TERMINAL_ENABLED was set to 1, and DEBUG_UART was set to 0 ( to utilize port 1 ). If DEBUG is enabled, errors are found during compilation in the sources for the LMS2012 program caused by errors in ```.../source/c_bt.c```. 
+
+## Debugging
+Since DEBUG cannot be defined without errors to the compilation of the LMS2012 program, I will have to find a way to solve these errors in order to provide the debugging capability necessary for future development. Once this issue has been solved, development of the current UX functionality can continue. 
