@@ -2,8 +2,9 @@
 This project is intended to provide additional functionality, accessibility, and to improve the overall user experience via modification of the UI that exist in the Lego firmware.
 
 ### Objectives
-- [ ] Fix compilation error invoked by the definition of the DEBUG provision. 
+
 - [ ] Implement marquee style text display for users currently highlighted selection.
+- [X] Fix compilation error invoked by the definition of the DEBUG provision. 
 - [X] Reformat UI to use new font(s).
 - [x] Inject larger font(s) for UI usage, and general program usage.
 - [x] Implement a large Main Menu.
