@@ -10,6 +10,7 @@ Since the source code used did not enable the UART interface by default, a few k
 #define   DEBUG_UART            0       //!< UART used for debug (0 = port1, 1 = port2, ... 4 = none)
 ```
 Above, TERMINAL_ENABLED was set to 1, and DEBUG_UART was set to 0 ( to utilize port 1 ). If DEBUG is enabled, errors are found during compilation in the sources for the LMS2012 program caused by errors in ```project/lms2012/c_com/source/c_bt.c```. 
+Debugging definitions for C_UI and D_UI were also enabled in hopes of allowing printing of moddifications to the UI, however this has not been fruitful.
 
 ## Debugging
 Corrections have been made to the necessary files ( simply bad scope, or defined variables oddly enough). Now the LMS2012 program can be compiled with DEBUG enabled.
