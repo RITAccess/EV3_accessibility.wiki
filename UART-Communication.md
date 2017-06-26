@@ -15,4 +15,6 @@ Above, TERMINAL_ENABLED was set to 1, and DEBUG_UART was set to 0 ( to utilize p
 Corrections have been made to the necessary files ( simply bad scope, or defined variables oddly enough). Now the LMS2012 program can be compiled with DEBUG enabled.
 
 ### ISSUE SOLVED
-Since DEBUG cannot be defined without errors to the compilation of the LMS2012 program, I will have to find a way to solve these errors in order to provide the debugging capability necessary for future development. Once this issue has been solved, development of the current UX functionality can continue. 
+Since DEBUG cannot be defined without errors to the compilation of the LMS2012 program, I will have to find a way to solve these errors in order to provide the debugging capability necessary for future development. Once this issue has been solved, development of the current UX functionality can continue.
+#### Update
+Errors during compilation were the result of undefined variables in ```#ifdef``` statements that were enabled during debug. Variables were either initialized or commented out depending on their implementation in later debug statements. 
