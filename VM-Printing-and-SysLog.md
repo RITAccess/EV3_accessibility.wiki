@@ -57,3 +57,8 @@ which corresponds with the output below.
 
 ## Utilizing
 I will attempt to utilize VmPrint ( in hopes of seeing immediate debugging via the terminal ), and if that fails utilize syslog to hopefully capture debugging information after the fact. 
+
+## Initial Results
+Attempting to use Syslog resulted in a compilation error, likely missing a necesssary header. 
+I am unable to boot into the VM, as plugging UART into the brick results in the system freezing. 
+Strange, since the UART was malfunctioning initially ( garbage data once VM started ), but allowing the VM machine to boot.
