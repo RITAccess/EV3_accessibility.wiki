@@ -54,6 +54,7 @@ which corresponds with the output below.
 
 #else
 ```
+Further examination led to the header ```#include  <syslog.h>```, this header includes openlog() and syslog() that were utilized in the LMS2012 source code. Upon research into the GNU C library syslog.h, it should be noted that closelog(void) should be called after invocation, but if not used Syslog connections are automatically closed on exec or exit.
 
 ## Utilizing
 I will attempt to utilize VmPrint ( in hopes of seeing immediate debugging via the terminal ), and if that fails utilize syslog to hopefully capture debugging information after the fact. 
@@ -62,3 +63,9 @@ I will attempt to utilize VmPrint ( in hopes of seeing immediate debugging via t
 Attempting to use Syslog resulted in a compilation error, likely missing a necesssary header. 
 I am unable to boot into the VM, as plugging UART into the brick results in the system freezing. 
 Strange, since the UART was malfunctioning initially ( garbage data once VM started ), but allowing the VM machine to boot.
+
+## Syslog Utilization Results
+With the information present, I will try to use syslog correctly in order to log activity in the C_UI source code.
+1. Reuse C_UI debug definition to provide optional inclusion of the syslog.h library.
+2. If defintions are checked, when active write out to the log file directory. 
+3. After a couple of iterations, shutdown and removal of SDCARD for viewing logs stored. 
