@@ -16,3 +16,8 @@ Debugging definitions for C_UI and D_UI were also enabled in hopes of allowing p
 Since DEBUG cannot be defined without errors to the compilation of the LMS2012 program, I will have to find a way to solve these errors in order to provide the debugging capability necessary for future development. Once this issue has been solved, development of the current UX functionality can continue.
 
 Errors during compilation were the result of undefined variables in ```#ifdef``` statements that were enabled during debug. Variables were either initialized or commented out depending on their implementation in later debug statements. 
+
+## Revisiting UART
+After making some slight modifications to my method of outputting debugging information, I have begun to receive information during UI use. However since the speed of the chip is not synchronized with the LEGO brick, I receive unprintable values. The hope is to flash the CP2102 chip to enable higher speed communication, I will follow these [instructions][1]. 
+
+[1]:http://www.olliw.eu/storm32bgc-wiki/How_to_configure_CP2102_USB_adapters_for_high_baud_rates
