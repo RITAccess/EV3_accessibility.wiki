@@ -59,7 +59,7 @@ Further examination led to the header ```#include  <syslog.h>```, this header in
 ## Utilizing
 I will attempt to utilize VmPrint ( in hopes of seeing immediate debugging via the terminal ), and if that fails utilize syslog to hopefully capture debugging information after the fact. 
 
-## Initial Results
+## VM Print Results
 Attempting to use Syslog resulted in a compilation error, likely missing a necesssary header. 
 I am unable to boot into the VM, as plugging UART into the brick results in the system freezing. 
 Strange, since the UART was malfunctioning initially ( garbage data once VM started ), but allowing the VM machine to boot.
@@ -69,3 +69,5 @@ With the information present, I will try to use syslog correctly in order to log
 1. Reuse C_UI debug definition to provide optional inclusion of the syslog.h library.
 2. If defintions are checked, when active write out to the log file directory. 
 3. After a couple of iterations, shutdown and removal of SDCARD for viewing logs stored. 
+
+System logs were not updated when using SYSLOG. Not sure why there is an issue, perhaps I didn't test it enough, or perhaps my implementation is incorrect? 
