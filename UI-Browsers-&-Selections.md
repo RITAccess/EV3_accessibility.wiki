@@ -73,7 +73,7 @@ BROWSER;
 ```
 This file can be modified to include a variable to increment, and any other additional variables required to store the create the scrolling text illusion. 
 
-## Implementing Text Scrolling for Selected Text
+## First Implementation for Text Scrolling for Selected Text
 Since we know that only one item can be highlighted for selection, we can store enough information to provide for the coverage of this one instantiation. 
 ### Additions
 ```
@@ -85,9 +85,11 @@ Since we know that only one item can be highlighted for selection, we can store 
   DATA8    Reverse;                  // Flag to increment back to beginning, once end has been reached.
 ```
 
-## Results
+## First Results
 Unfortunately all implementations are at the mercy of the physical hardware, even by invoking the LCD update driver function. Another unexpected issue that arose was the apparent truncation of filenames. If the filename extended past the draw-able screen, the string was truncated and amended with NULLS somewhere during normal program operation. If the string was ```BrkPrograms```, the text will be drawn ```BrkProg...```, and on selection the new text would be drawn ```rkPro......```.
 
 In order to provide the necessary functionality, I feel more modification to the overall design of the UI would have to be made. Perhaps one single file can be displayed on screen, with any text overflow written underneath. 
 
+## Second Implementation for Scrolling Text
+NOTE: consider using pAnswer. 
 
