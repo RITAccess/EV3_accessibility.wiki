@@ -91,5 +91,4 @@ Unfortunately all implementations are at the mercy of the physical hardware, eve
 In order to provide the necessary functionality, I feel more modification to the overall design of the UI would have to be made. Perhaps one single file can be displayed on screen, with any text overflow written underneath. 
 
 ## Second Implementation for Scrolling Text
-NOTE: consider using pAnswer. 
-
+After a lot of sleuthing, I believe I can implement the scrolling text by basically forcing an endless loop and implementing available hardware interrupts to break the loop once the user decides to select another item in the browser. However, this would mean that once the browser gets to the "selected" item the system will freeze and not continue until the user has signaled. I have to find a way to iterate through the selected files at least once so that they remain on screen until user input. Perhaps I can utilize the browser instance to create a flag that is triggered upon first run through of the display. 
