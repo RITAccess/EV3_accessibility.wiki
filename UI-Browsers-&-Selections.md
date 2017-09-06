@@ -85,10 +85,20 @@ Since we know that only one item can be highlighted for selection, we can store 
   DATA8    Reverse;                  // Flag to increment back to beginning, once end has been reached.
 ```
 
-## First Results
+## Scrolling Implementation
+### First Results
 Unfortunately all implementations are at the mercy of the physical hardware, even by invoking the LCD update driver function. Another unexpected issue that arose was the apparent truncation of filenames. If the filename extended past the draw-able screen, the string was truncated and amended with NULLS somewhere during normal program operation. If the string was ```BrkPrograms```, the text will be drawn ```BrkProg...```, and on selection the new text would be drawn ```rkPro......```.
 
 In order to provide the necessary functionality, I feel more modification to the overall design of the UI would have to be made. Perhaps one single file can be displayed on screen, with any text overflow written underneath. 
 
-## Second Implementation for Scrolling Text
+### Second Implementation for Scrolling Text
 After a lot of sleuthing, I believe I can implement the scrolling text by basically forcing an endless loop and implementing available hardware interrupts to break the loop once the user decides to select another item in the browser. However, this would mean that once the browser gets to the "selected" item the system will freeze and not continue until the user has signaled. I have to find a way to iterate through the selected files at least once so that they remain on screen until user input. Perhaps I can utilize the browser instance to create a flag that is triggered upon first run through of the display. 
+
+### Results for Scrolling Implementation
+After numerous tries it would seem that implementing a marquee style of presenting text is not feasible given the current structure of the entire operating system and my current capabilities.
+
+## Popup Implementation
+After talking with Dr. Ludi we concluded that the next best step was to utilize the built in pop up functionality to possibly display more information of the users selection. On user selection the system notification will pop up ```cUiNotification``` or possibly ```cUiQuestion```, displaying the selection's text in entirety and allowing for confirmation of selection and other possible actions. 
+
+### First Attempt
+There is a portion in c_ui within the function ```cUiBrowser``` specified as controller ```CTRL``` which I believe may have some insight on possible flow of the program once user selects an item. I believe I have found the portion in ```cUiBrowser``` that handles the actual selection in the browser. A simple search for ```    // Browser -> User Selects item: Handler portion```
