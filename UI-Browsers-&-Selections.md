@@ -124,11 +124,12 @@ Arguments
 - (Data16) Y0 –Specify Y start point, [0 -127]
 - (Data8) ICON1–First icon
 - (Data8) ICON2 –Second icon
-- (Data8) STRING –First character in questionstring
+- (Data8) STRING –First character in question string
 - (Data8) *STATE –State, 0 = No, 1 = OK
 
 Return
 - (Data8) OK –Answer, 0 = No, 1 = OK, -1 = SKIP
 Description
-Enable displaying questionto the user and returning the users selection.
+Enable displaying question to the user and returning the users selection.
 ```
+Based off the description of Question, it would seem that this function should be used for displaying and prompting for the user.  
