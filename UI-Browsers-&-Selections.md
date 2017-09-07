@@ -102,3 +102,33 @@ After talking with Dr. Ludi we concluded that the next best step was to utilize 
 
 ### First Attempt
 There is a portion in c_ui within the function ```cUiBrowser``` specified as controller ```CTRL``` which I believe may have some insight on possible flow of the program once user selects an item. I believe I have found the portion in ```cUiBrowser``` that handles the actual selection in the browser. A simple search for ```    // Browser -> User Selects item: Handler portion```
+
+#### Information for Question and Notifications
+Within the firmware developer kit provided by lego, some generalized capabilities of the systems functions can be found ( op codes available ). 
+````
+NOTIFICATION= 0x0B
+Arguments
+- (DATA8) Color –Specify either black or white, [0: White, 1: Black]
+- (Data16) X0 –Specify X start point, [0 -177]
+- (Data16) Y0 –Specify Y start point, [0 -127]
+- (Data8) ICON1–First icon(Data8) ICON2–Second icon
+- (Data8) ICON3–Third icon(Data8) STRING –First character in notification string
+- (Data8) *STATE –State, 0 = INIT
+Description
+Enable displaying multiple notification options to the 
+
+QUESTION= 0x0C
+Arguments
+- (DATA8) Color –Specify either black or white, [0: White, 1: Black]
+- (Data16) X0 –Specify X start point, [0 -177]
+- (Data16) Y0 –Specify Y start point, [0 -127]
+- (Data8) ICON1–First icon
+- (Data8) ICON2 –Second icon
+- (Data8) STRING –First character in questionstring
+- (Data8) *STATE –State, 0 = No, 1 = OK
+
+Return
+- (Data8) OK –Answer, 0 = No, 1 = OK, -1 = SKIP
+Description
+Enable displaying questionto the user and returning the users selection.
+```
