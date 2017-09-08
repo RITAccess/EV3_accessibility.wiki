@@ -133,3 +133,6 @@ Description
 Enable displaying question to the user and returning the users selection.
 ```
 Based off the description of Question, it would seem that this function should be used for displaying and prompting for the user.  
+
+### Correction!
+It would seem that I can implement popup capabilities by modifying the UI.lms file using the necessary bytecodes. Information for applicable icons can be found in ```bytecodes.h```.
