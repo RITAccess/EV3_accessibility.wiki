@@ -40,3 +40,5 @@ Based off the description of Question, it would seem that this function should b
 It would seem that I can implement popup capabilities by modifying the UI.lms file using the necessary bytecodes. Information for applicable icons can be found in ```bytecodes.h``` and ```c_ui.c```.
 
 Popups and handlers will be added to each menu screen found in the scheduler (playrecent, filescreen, apps, settings ). Searching for ```CALL(RUNBYTECODE``` area in each subcall will help identify when user has selected the actual item. 
+
+It would be easier to implement popup functionality within the RUNBYTECODE subcall as all instances call this function, however this would cause popups for every instance ( settings update etc ). 
