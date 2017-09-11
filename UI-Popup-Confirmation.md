@@ -7,7 +7,7 @@ There is a portion in c_ui within the function ```cUiBrowser``` specified as con
 
 #### Information for Question and Notifications
 Within the firmware developer kit provided by lego, some generalized capabilities of the systems functions can be found ( op codes available ). 
-````
+```
 NOTIFICATION= 0x0B
 Arguments
 - (DATA8) Color –Specify either black or white, [0: White, 1: Black]
