@@ -16,6 +16,7 @@
 * [Tool Additions][11]
 * [UI Main Menu][12]
 * [UI Browsers & Selections][13]
+* [UI Popup Confirmation][17]
 
 #### Inter-Communication Interface
 * [UART Communication][14]
@@ -40,3 +41,4 @@
 [14]:https://github.com/RITAccess/EV3_accessibility/wiki/UART-Communication
 [15]:https://github.com/RITAccess/EV3_accessibility/wiki/Python-API
 [16]:https://github.com/RITAccess/EV3_accessibility/wiki/VM-Printing-and-SysLog
+[17]:https://github.com/RITAccess/EV3_accessibility/wiki/UI-Popup-Confirmation
