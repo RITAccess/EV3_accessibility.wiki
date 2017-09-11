@@ -41,4 +41,4 @@ It would seem that I can implement popup capabilities by modifying the UI.lms fi
 
 Popups and handlers will be added to each menu screen found in the scheduler (playrecent, filescreen, apps, settings ). Searching for ```CALL(RUNBYTECODE``` area in each subcall will help identify when user has selected the actual item. 
 
-It would be easier to implement popup functionality within the RUNBYTECODE subcall as all instances call this function, however this would cause popups for every instance ( settings update etc ). 
+It would be easier to implement popup functionality within the RUNBYTECODEFILE subcall as all instances call this function, however this would cause popups for every instance ( settings update etc ). An easy get around would be simply to copy the subcall and have one instance that creates popups, and one that acts normally ( to be used in the setting menu exclusively ). 
