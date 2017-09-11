@@ -3,7 +3,7 @@ This project is intended to provide additional functionality, accessibility, and
 
 ### Objectives
 
-- [ ] Implement marquee style text display for users currently highlighted selection.
+- [ ] Implement popups to provide additional information and confirmation for user selections.
 - [X] Fix compilation error invoked by the definition of the DEBUG provision. 
 - [X] Reformat UI to use new font(s).
 - [x] Inject larger font(s) for UI usage, and general program usage.
@@ -27,6 +27,7 @@ This project is intended to provide additional functionality, accessibility, and
 * [Tool Additions][11]
 * [UI Main Menu][12]
 * [UI Browsers & Selections][13]
+* [UI Popup Confirmation][17]
 
 #### Inter-Communication Interface
 * [UART Communication][14]
@@ -51,3 +52,4 @@ This project is intended to provide additional functionality, accessibility, and
 [14]:https://github.com/RITAccess/EV3_accessibility/wiki/UART-Communication
 [15]:https://github.com/RITAccess/EV3_accessibility/wiki/Python-API
 [16]:https://github.com/RITAccess/EV3_accessibility/wiki/VM-Printing-and-SysLog
+[17]:https://github.com/RITAccess/EV3_accessibility/wiki/UI-Popup-Confirmation
