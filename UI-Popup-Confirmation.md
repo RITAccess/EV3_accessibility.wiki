@@ -42,3 +42,34 @@ It would seem that I can implement popup capabilities by modifying the UI.lms fi
 Popups and handlers will be added to each menu screen found in the scheduler (playrecent, filescreen, apps, settings ). Searching for ```CALL(RUNBYTECODE``` area in each subcall will help identify when user has selected the actual item. 
 
 It would be easier to implement popup functionality within the RUNBYTECODEFILE subcall as all instances call this function, however this would cause popups for every instance ( settings update etc ). An easy get around would be simply to copy the subcall and have one instance that creates popups, and one that acts normally ( to be used in the setting menu exclusively ). 
+
+### Implementation
+I decided to keep the original subcall and create a duplicate modified to provide pop up capabilities. The modifications can be seen in the subcall ```RunBytecodefilePU```. I tried to be descriptive in comments and in the psuedo code. 
+```
+  MOVE8_8(DEBUG_SLOT,Slot)                                            //      Slot  =  DEBUG_SLOT
+                                                                      //
+NotDebug:                                                             //    }
+                                                                      //
+// Insert question prompt                                             //    do
+StillPressed:                                                         //    {
+  UI_BUTTON(PRESSED,ENTER_BUTTON,Flag)                                //      UI_BUTTON(PRESSED,ENTER_BUTTON,Flag)
+  // While user is holding ENTER go back to button test.			  //
+  JR_TRUE(Flag,StillPressed)										  //	} while( Flag )
+  // Initial press ^, next question prompt with name of file		  //
+  // Selection handled within QUESTION prompt, only check return (YES)//
+  UI_DRAW(QUESTION,FG_COLOR,16,50,ICON_NONE, ICON_NONE, Filename, Stat, Yes )
+  // Need to still handle pressing back button						  //	UI_DRAW( QUESTION, FG_COLOR, 16, 50, ICON_NONE, ICON_NONE, Filename, Stat, Yes )
+  // When Yes =  1, Valid_OK set high								  //
+  CP_EQ8(Yes,1,Valid_OK)                                       		  //
+  // When Valid_OK is high, fall though else JR						  //    if( Yes != 1 )
+  JR_FALSE(Valid_OK,end)											  //		goto end
+																	  //    // implicit else vvvvvv
+                                                                      //
+  FILE(LOAD_IMAGE,Slot,Name,Size,pFile)                               //    FILE(LOAD_IMAGE,Slot,Name,Size,pFile)
+  PROGRAM_START(Slot,0,pFile,0)                                       //    PROGRAM_START(Slot,0,pFile,0)
+                                                                      //
+  MOVE8_8(0,Tmp)                                                      //      Tmp  =  0
+                                                                      //      do
+FileRunning:                                                          //      {
+
+``` 
