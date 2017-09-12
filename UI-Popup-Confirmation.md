@@ -65,7 +65,7 @@ StillPressed:                                                         //    {
   JR_FALSE(Valid_OK,end)											  //		goto end
 																	  //    // implicit else vvvvvv
                                                                       //
-  FILE(LOAD_IMAGE,Slot,Name,Size,pFile)                               //    FILE(LOAD_IMAGE,Slot,Name,Size,pFile)
+  FILE(LOAD_IMAGE,Slot,Name,Size,pFile)                               //      FILE(LOAD_IMAGE,Slot,Name,Size,pFile)
   PROGRAM_START(Slot,0,pFile,0)                                       //    PROGRAM_START(Slot,0,pFile,0)
                                                                       //
   MOVE8_8(0,Tmp)                                                      //      Tmp  =  0
@@ -73,3 +73,53 @@ StillPressed:                                                         //    {
 FileRunning:                                                          //      {
 
 ``` 
+A few test for functionality proved promising as every interaction behaved as expected.
+
+#### uiQuestion
+Although provisions were made for text display, it would seem the text ability is omitted which is odd as it could easily be added to the program. Perhaps to avoid issues with display the omitted this ability. I decided to implement the text ability, and will continue to tweak the function until text can be displayed seamlessly. 
+Current implementation is as follows:
+```
+switch ((*pQ).NoOfIcons)
+    {
+      case 1 :
+      {
+        dLcdDrawIcon((*UiInstance.pLcd).Lcd,Color,(*pQ).IconStartX,(*pQ).IconStartY,LARGE_ICON,Icon1);
+      }
+      break;
+
+      case 2 :
+      {
+        dLcdDrawIcon((*UiInstance.pLcd).Lcd,Color,(*pQ).IconStartX,(*pQ).IconStartY,LARGE_ICON,Icon1);
+        dLcdDrawIcon((*UiInstance.pLcd).Lcd,Color,(*pQ).IconStartX + (*pQ).IconSpaceX,(*pQ).IconStartY,LARGE_ICON,Icon2);
+      }
+      break;
+
+    }
+
+    if (*pAnswer == 0)
+    {
+      dLcdDrawIcon((*UiInstance.pLcd).Lcd,Color,(*pQ).YesNoStartX,(*pQ).YesNoStartY,LARGE_ICON,NO_SEL);
+      dLcdDrawIcon((*UiInstance.pLcd).Lcd,Color,(*pQ).YesNoStartX + (*pQ).YesNoSpaceX,(*pQ).YesNoStartY,LARGE_ICON,YES_NOTSEL);
+    }
+    else
+    {
+      dLcdDrawIcon((*UiInstance.pLcd).Lcd,Color,(*pQ).YesNoStartX,(*pQ).YesNoStartY,LARGE_ICON,NO_NOTSEL);
+      dLcdDrawIcon((*UiInstance.pLcd).Lcd,Color,(*pQ).YesNoStartX + (*pQ).YesNoSpaceX,(*pQ).YesNoStartY,LARGE_ICON,YES_SEL);
+    }
+
+    dLcdDrawLine((*UiInstance.pLcd).Lcd,Color,(*pQ).LineStartX,(*pQ).LineStartY,(*pQ).LineEndX,(*pQ).LineStartY);
+    // ADD TEXT TO DRAW ( CONFIRMED WORKING )
+    dLcdDrawText((*UiInstance.pLcd).Lcd,Color,(*pQ).IconStartX,(*pQ).IconStartY, AL_FONT,pText);
+
+    cUiUpdateLcd();
+    UiInstance.ScreenBusy       =  0;
+  }
+  if (cUiGetShortPress(ENTER_BUTTON))
+  {
+    cUiButtonFlush();
+    Result    =  OK;
+    *pState   =  0;
+  }
+
+``` 
+Currently the text is displayed where the icons should be displayed, but no checks are made to see if icons are present. There is a switch case above the selection that handle icon displaying, so this will likely be modified to provide conditional displaying. 
