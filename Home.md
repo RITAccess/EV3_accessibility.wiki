@@ -3,7 +3,7 @@ This project is intended to provide additional functionality, accessibility, and
 
 ### Objectives
 
-- [ ] Implement popups to provide additional information and confirmation for user selections.
+- [X] Implement popups to provide additional information and confirmation for user selections.
 - [X] Fix compilation error invoked by the definition of the DEBUG provision. 
 - [X] Reformat UI to use new font(s).
 - [x] Inject larger font(s) for UI usage, and general program usage.
