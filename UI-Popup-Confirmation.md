@@ -79,11 +79,13 @@ A few test for functionality proved promising as every interaction behaved as ex
 Although provisions were made for text display, it would seem the text ability is omitted which is odd as it could easily be added to the program. Perhaps to avoid issues with display the omitted this ability. I decided to implement the text ability, and will continue to tweak the function until text can be displayed seamlessly. 
 Current implementation is as follows:
 ```
-switch ((*pQ).NoOfIcons)
+    switch ((*pQ).NoOfIcons)
     {
       case 1 :
       {
         dLcdDrawIcon((*UiInstance.pLcd).Lcd,Color,(*pQ).IconStartX,(*pQ).IconStartY,LARGE_ICON,Icon1);
+        // ADD TEXT TO DRAW, in the case of one icon, draw on the line below it.
+        dLcdDrawTextPU((*UiInstance.pLcd).Lcd,Color,(*pQ).IconStartX + (*pQ).IconSpaceX,(*pQ).IconStartY + (*pQ).IconHeight, AL_FONT,pText,1 );
       }
       break;
 
@@ -91,35 +93,55 @@ switch ((*pQ).NoOfIcons)
       {
         dLcdDrawIcon((*UiInstance.pLcd).Lcd,Color,(*pQ).IconStartX,(*pQ).IconStartY,LARGE_ICON,Icon1);
         dLcdDrawIcon((*UiInstance.pLcd).Lcd,Color,(*pQ).IconStartX + (*pQ).IconSpaceX,(*pQ).IconStartY,LARGE_ICON,Icon2);
+        // ADD TEXT TO DRAW, however in the case of two icons, draw on the line below them.
+        dLcdDrawTextPU((*UiInstance.pLcd).Lcd,Color, (*pQ).IconStartX + 2*( (*pQ).IconSpaceX ),(*pQ).IconStartY + (*pQ).IconHeight, AL_FONT,pText, 1);
       }
       break;
-
+      default:
+      {
+        // When there are no icons, there is room for 2 rows of text ( about 8 characters )
+        dLcdDrawTextPU((*UiInstance.pLcd).Lcd,Color,(*pQ).ScreenStartX + 10,(*pQ).IconStartY, AL_FONT,pText, 2);
+      }
     }
-
-    if (*pAnswer == 0)
-    {
-      dLcdDrawIcon((*UiInstance.pLcd).Lcd,Color,(*pQ).YesNoStartX,(*pQ).YesNoStartY,LARGE_ICON,NO_SEL);
-      dLcdDrawIcon((*UiInstance.pLcd).Lcd,Color,(*pQ).YesNoStartX + (*pQ).YesNoSpaceX,(*pQ).YesNoStartY,LARGE_ICON,YES_NOTSEL);
-    }
-    else
-    {
-      dLcdDrawIcon((*UiInstance.pLcd).Lcd,Color,(*pQ).YesNoStartX,(*pQ).YesNoStartY,LARGE_ICON,NO_NOTSEL);
-      dLcdDrawIcon((*UiInstance.pLcd).Lcd,Color,(*pQ).YesNoStartX + (*pQ).YesNoSpaceX,(*pQ).YesNoStartY,LARGE_ICON,YES_SEL);
-    }
-
-    dLcdDrawLine((*UiInstance.pLcd).Lcd,Color,(*pQ).LineStartX,(*pQ).LineStartY,(*pQ).LineEndX,(*pQ).LineStartY);
-    // ADD TEXT TO DRAW ( CONFIRMED WORKING )
-    dLcdDrawText((*UiInstance.pLcd).Lcd,Color,(*pQ).IconStartX,(*pQ).IconStartY, AL_FONT,pText);
-
-    cUiUpdateLcd();
-    UiInstance.ScreenBusy       =  0;
-  }
-  if (cUiGetShortPress(ENTER_BUTTON))
-  {
-    cUiButtonFlush();
-    Result    =  OK;
-    *pState   =  0;
-  }
-
 ``` 
-Currently the text is displayed where the icons should be displayed, but no checks are made to see if icons are present. There is a switch case above the selection that handle icon displaying, so this will likely be modified to provide conditional displaying. 
+Currently, the number of lines printed in the popup depends on if icons are present. With icons, one line of text is printed below the icons. Without icons, enough room for 2 lines is present so two lines are selected for printing by utilizing the new driver ```dLcdDrawTextPU```. 
+
+```
+// Exclusively for drawing text in the popups POP4, since POP4 can fit 8 characters using the
+// AL_FONT ( 8 * 16 = 128 ), minimum is 40 ( 8 * 5 for tiny font ).
+void      dLcdDrawTextPU(UBYTE *pImage,DATA8 Color,DATA16 X0,DATA16 Y0,DATA8 Font,DATA8 *pText, DATA8 Lines)
+{
+  DATA16 MAXCHAR_WIDTH = 128;		// Max characters using AL_FONT width is 8.
+  DATA16 XI = X0;					// X incrementer set to X naught.
+  DATA16 YI = Y0;					// Y incrementer set to X naught.
+  DATA8  Instance = Lines;			// Increment when first line is printed.
+  DATA8  LineSpacing = 2;			// Line Spacing between lines.
+
+  if( Instance > 0 )
+  {
+	  // While the value of pText is not NULL ('\0')
+	  while( *pText )
+	  {
+	    // If X increment is within the pop up width, print line until Instance is 0
+	    // Original if ( (XI < (MAXCHAR_WIDTH - FontInfo[Font].FontWidth) ) && Instance )
+	    if ( (XI < (MAXCHAR_WIDTH + FontInfo[Font].FontWidth)) && Instance )
+	    {
+	      dLcdDrawChar(pImage,Color,XI,YI,Font,*pText);
+	      XI +=  FontInfo[Font].FontWidth;
+	      pText++;
+	    }
+		// Once exceding the print line, Remove an instance, reset XI to X0
+		// 	Decrement YI by height of the line + 2
+		else{
+	          Instance = Instance - 1;	// Decrement since a line has printed.
+		  XI = X0;					// Reset to start of placement.
+		  YI = YI + FontInfo[Font].FontHeight + LineSpacing;  // Increment by Height of Font + 2
+		}
+
+	  }
+
+	}
+}
+
+```
+The new driver is passed the number of lines to be printed, and handles printing accordingly. Process is described via comments within the code.  
