@@ -1,14 +1,6 @@
 # Welcome to the EVA wiki!
 This project is intended to provide additional functionality, accessibility, and to improve the overall user experience via modification of the UI that exist in the Lego firmware.
 
-### Objectives
-
-- [X] Implement popups to provide additional information and confirmation for user selections.
-- [X] Fix compilation error invoked by the definition of the DEBUG provision. 
-- [X] Reformat UI to use new font(s).
-- [x] Inject larger font(s) for UI usage, and general program usage.
-- [x] Implement a large Main Menu.
-
 ### Table of Contents
 #### General
 * [Home][1]
