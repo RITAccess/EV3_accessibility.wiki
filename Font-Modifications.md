@@ -1,15 +1,3 @@
-**TO-DO**
-- [x] 1. Create the new bitmaps for the fonts. 
-- [x] 2. Inject the new array items to the FontInfo structure.
-- [x] 3. Test Each font type, via Hello World. 
-- [x] 4. Upon confirmation of font to use, modify UI to fit new font.
-- [x] 4.A Modify Folder listings to accessible large font.
-- [x] 4.B Modify sub directories of folders to accessible large font.
-- [ ] 5. Modify UI drawing functions or applicable to provide a method of drawing text out of frame.
-**TIP** All modifications to c_ui will be set via the main make file by invoking ```make lms2012``` according to the main make file.
-
-**TIP** Since bitmaps will be included to lmssrc/c_ui directory invoke the Makefile in the directory or use ```make programs```.
-
 # Sources
 Reviewing the source code, I have found that the two vital files needed for modification are located in the directory ```~/projects/lms2012/c_ui/source```. These files are the following:
 
@@ -19,6 +7,10 @@ Reviewing the source code, I have found that the two vital files needed for modi
 They manage display functions and fonts. The bitmaps associated with the fonts are technically stored in the same directory, however after closer examination their sources are found in the directory:
 ```~/projects/lms2012/lmssrc/c_ui```
 This was evident after examining the Makefile located in this directory. Simply put, any new bitmaps for fonts will be stored in this directory and the Makefile will be invoked. Additions to the make file will be required to include the new font sources. They will be covered in the next section.
+
+**TIP** All modifications to c_ui will be set via the main make file by invoking ```make lms2012``` according to the main make file.
+
+**TIP** Since bitmaps will be included to lmssrc/c_ui directory invoke the Makefile in the directory or use ```make programs```.
 
 # Modifying the Makefile
 Since the Makefile is relatively small, I shall include it and display changes.
