@@ -1,2 +1,2 @@
 # Modules
-Modules provide 'OS services and abstractions' on the Lego motherboard. These files provide the back end functionality for hardware components. The directories that contain these components are located ```~/projects/lms2012/d_*```.
+Modules provide 'OS services and abstractions' on the Lego motherboard. These files provide the back end functionality for hardware components. The directories that contain these components are located ```~/projects/lms2012/d_*```. No modules were modified. 
