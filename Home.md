@@ -18,7 +18,6 @@ This project is intended to provide additional functionality, accessibility, and
 * [Font Modifications][10]
 * [Tool Additions][11]
 * [UI Main Menu][12]
-* [UI Browsers & Selections][13]
 * [UI Popup Confirmation][17]
 
 #### Inter-Communication Interface
@@ -40,7 +39,7 @@ This project is intended to provide additional functionality, accessibility, and
 [10]:https://github.com/RITAccess/EV3_accessibility/wiki/Font-Modifications
 [11]:https://github.com/RITAccess/EV3_accessibility/wiki/Tools
 [12]:https://github.com/RITAccess/EV3_accessibility/wiki/UI-Main-Menu
-[13]:https://github.com/RITAccess/EV3_accessibility/wiki/UI-Browsers-&-Selections
+
 [14]:https://github.com/RITAccess/EV3_accessibility/wiki/UART-Communication
 [15]:https://github.com/RITAccess/EV3_accessibility/wiki/Python-API
 [16]:https://github.com/RITAccess/EV3_accessibility/wiki/VM-Printing-and-SysLog
