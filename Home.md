@@ -22,7 +22,6 @@ This project is intended to provide additional functionality, accessibility, and
 
 #### Inter-Communication Interface
 * [UART Communication][14]
-* [VM Printing and SysLog][16]
 
 #### Application Program Interfaces
 * [Python API][15]
@@ -42,5 +41,4 @@ This project is intended to provide additional functionality, accessibility, and
 
 [14]:https://github.com/RITAccess/EV3_accessibility/wiki/UART-Communication
 [15]:https://github.com/RITAccess/EV3_accessibility/wiki/Python-API
-[16]:https://github.com/RITAccess/EV3_accessibility/wiki/VM-Printing-and-SysLog
 [17]:https://github.com/RITAccess/EV3_accessibility/wiki/UI-Popup-Confirmation
