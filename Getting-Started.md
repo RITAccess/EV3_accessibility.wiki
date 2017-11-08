@@ -76,7 +76,7 @@ Intitially these steps should be made.
 ##### Tips:
 * Run ```make doc.view``` to build the docs and open them in a web browser. It has lots of useful information about the EV3 - you will definitely want to have a look!
 * You can run ```make TARGET.clean``` to clean an individual target.
-* In case you run in any problem that during the build process arm-none-linux-gnueabi-* files can't be found, link them to ```/usr/bin.```
+* In case you run in any problem that during the build process arm-none-linux-gnueabi-* files can't be found, link them to ```/usr/bin.``` Optionally, update your path. 
 
 [1]:https://github.com/mindboards/ev3sources
 [2]:https://sourcery.mentor.com/GNUToolchain/package4571/public/arm-none-linux-gnueabi/arm-2009q1-203-arm-none-linux-gnueabi-i686-pc-linux-gnu.tar.bz2
