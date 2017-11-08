@@ -48,8 +48,7 @@ include ../rules.mk
 As observed with the added comments, the variable ```GRAPHICS_XBM``` shall store raw sources. Below these inclusions are multiple variables whose names will be actually known to the C files at compilation time. 
 
 # Modifying d_lcd.c
-In order to inject new fonts, IE fonts that are actually visible for once, modification to d_lcd.c must be made. 
-The reason for this lies in the following snippet of code (lines 734 - 787 of the unmodified source) :
+In order to inject new fonts modification to d_lcd.c must be made.:
 ```
 typedef   struct
 {
@@ -106,13 +105,12 @@ FONTINFO  FontInfo[] =
 
 };
 ```
-
 The above lines indicate a method of storing Font information, as well as already defined fonts from the manufacturer. By modifying this initial structure, it is possible to provide fonts that can be easily view-able by users with visual impairment.
 
 ## Injection
 Three font sizes with the heights, 14, 16, and 18 pixels will be injected into the display modules. Luckily the d_lcd.c file contains all necessary primitive functions for drawing to the LCD. After closer examination of the primitive function ```dLcdDrawChar```, I have noticed that all font sizes should be handled by the function and may not require modifications.
 
-In order to provide additional FontType definitions, additions were made to ```~/projects/lms2012/lms2012/source/bytecodes.h``` simply put I added a line to define the next font size:
+In order to provide additional FontType definitions, additions were made to ```~/projects/lms2012/lms2012/source/bytecodes.h```. It is important that the enum value corresponds to the position of your added font. The current enumerations are listed below: 
 ```
 typedef   enum
 {
@@ -127,7 +125,7 @@ typedef   enum
 }
 FONTTYPE;
 ```
-Currently, the only font injected is the 16px font size, which is classified as AL_FONT ( access_large_font ), however since I will be adding a 14px font and an 18px this will likely be changed to be AN_FONT (access_normal_font) since this will be the default size.
+Currently, the only font injected is the 16px font size, which is classified as AL_FONT ( access_large_font ).
 
 ## Modifying the Browser
 Since a large majority of the UI involves browsing, it will be essential to modify the cUiBrowser function located in the ```c_ui.c``` file in the ```c_ui``` directory. Oddly enough, the portion for the browser seems to be commented out ( possible issue with my editor? ), however since it is the only function call with the name I have decided to modify the function to see if there are any results. 
