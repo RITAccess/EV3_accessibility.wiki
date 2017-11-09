@@ -29,6 +29,8 @@ git clone git://github.com/RITAccess/EV3_accessibility.git ~/projects
 ```
 ln -s ~/projects/extra/linux-03.20.00.13/pru-firmware-05-31-2011-1423-v3.0/pru/firmware/bin/PRU_SUART_Emulation.bin ~/projects/extra/linux-03.20.00.13/pru-firmware-05-31-2011-1423-v3.0/PRU_SUART_Emulation.bin
 ```
+# Add Code Sourcery to Path
+Navigate to ```~/projects/extra``` and invoke the script ```install-code-sourcery```
 
 # Building the Code
 ```
